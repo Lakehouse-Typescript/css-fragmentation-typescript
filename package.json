@@ -2,6 +2,22 @@
   "name": "css-fragmentation-typescript",
   "version": "0.1.0",
   "description": "Plan CSS page and multi-column breaks for measured boxes and text lines in TypeScript.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/css-fragmentation-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/css-fragmentation-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/css-fragmentation-typescript/issues"
+  },
+  "keywords": [
+    "css",
+    "layout",
+    "pagination",
+    "fragmentation",
+    "multi-column",
+    "typescript"
+  ],
   "type": "module",
   "license": "Apache-2.0",
   "sideEffects": false,
@@ -21,6 +37,7 @@
     "dist",
     "examples",
     "README.md",
+    "FEATURES.md",
     "LICENSE"
   ],
   "scripts": {

@@ -1,10 +1,14 @@
-# css-fragmentation-typescript
+# CSS Fragmentation TypeScript — Plan page and column breaks
 
 Plan page and multi-column breaks for measured content. This TypeScript library accepts box and line offsets, applies CSS break preferences, and returns the source ranges for each page or column. It runs in Node.js and browsers with zero runtime dependencies.
 
-## Try the journal
+Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/css-fragmentation-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
-From a checkout, run these commands with Node.js 20 or later.
+<a id="try-the-journal"></a>
+
+## Quick start
+
+Build the [two-column travel journal](examples/journal.mjs) from the repository root.
 
 ```sh
 npm ci
@@ -69,7 +73,7 @@ Pass resolved CSS values as kebab-case entries in `style`. The planner follows t
 | `left`, `right`, `recto`, `verso`        | Advance to the requested side of a two-sided document                                         |
 | `break-inside`                           | Keep groups intact with `avoid`, `avoid-page` or `avoid-column`                               |
 | `orphans`, `widows`                      | Inherit positive line minima for each paragraph, defaulting to two                            |
-| `page-break-*`, `-webkit-column-break-*` | Supply legacy preferences when the modern property is absent                                  |
+| `page-break-*`, `-webkit-column-break-*` | Supply fallback preferences for the modern break properties                                  |
 | `atomic: true`                           | Protect a line, image or replaced element as one unit                                         |
 
 Forced boundaries take priority. When space is tight, the planner relaxes line minima, then oversized keeps, retaining smaller nested groups when they fit. A monolithic object taller than a column can overflow that column. Fixed paper ranges can slice oversized content across sheets.
