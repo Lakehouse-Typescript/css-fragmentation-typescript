@@ -1,0 +1,41 @@
+{
+  "name": "css-fragmentation-typescript",
+  "version": "0.1.0",
+  "description": "Plan CSS page and multi-column breaks for measured boxes and text lines in TypeScript.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && npm run typecheck && node --test test/*.test.mjs",
+    "test:parity": "npm run build && node scripts/parity.mjs",
+    "test:package": "node scripts/package.mjs",
+    "demo": "npm run build && node examples/journal.mjs",
+    "format": "prettier --write src test scripts examples package.json tsconfig*.json README.md",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "playwright": ">=1.50",
+    "prettier": ">=3",
+    "typescript": ">=5.9"
+  }
+}
