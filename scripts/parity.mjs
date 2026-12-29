@@ -64,7 +64,7 @@ try {
         columns++
       }
   for (const n of [4, 5, 6, 7, 8, 9, 12, 13])
-    for (const widows of [2, 3]) {
+    for (const widows of [2, 3, 4, 5]) {
       const style = { orphans: 2, widows }
       await page.setContent(
         "<!DOCTYPE html><style>@page{size:240px 80px;margin:0}body{margin:0;font:14px/20px Arial;orphans:2;widows:" +

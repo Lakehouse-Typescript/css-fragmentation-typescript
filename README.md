@@ -1,6 +1,6 @@
-# CSS Fragmentation TypeScript — Plan page and column breaks
+# CSS Fragmentation TypeScript
 
-Plan page and multi-column breaks for measured content. This TypeScript library accepts box and line offsets, applies CSS break preferences, and returns the source ranges for each page or column. It runs in Node.js and browsers with zero runtime dependencies.
+Keep headings with their paragraphs and balance a page across columns. Give the planner measured boxes, line positions and CSS break preferences. It returns the ranges to draw on each page or in each column. The library runs in Node.js and browsers with zero runtime dependencies.
 
 Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/css-fragmentation-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
@@ -8,22 +8,24 @@ Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lake
 
 ## Quick start
 
-Build the [two-column travel journal](examples/journal.mjs) from the repository root.
+To see where the planner puts page breaks, build the [two-column travel journal](examples/journal.mjs) from the repository root.
 
 ```sh
 npm ci
 npm run demo
 ```
 
-Open `build/journal.html`. The example measures a short travel journal in 24-unit rows, keeps headings with their notes, starts a fresh sheet at noon and balances the remaining lines across two columns per sheet.
+Open `build/journal.html`. The 12:10 entry, **Lunch by the spring**, starts a new page because its heading sets `break-before: page`. The journal uses 24-unit rows, keeps each heading with its notes and balances the two columns on each page.
 
-For a local consumer, run `npm pack` in the checkout and install the tarball in the consuming project.
+Run `npm pack` at the repository root, then install the archive in your project.
 
 ```sh
 npm install /path/to/css-fragmentation-typescript-0.1.0.tgz
 ```
 
 ## Paginate measured lines
+
+Split a five-line paragraph across two pages or columns. Setting `orphans` and `widows` to `2` keeps at least two lines on each side of the break.
 
 ```ts
 import { planPages, planColumns, type FlowBox } from "css-fragmentation-typescript"
@@ -49,7 +51,7 @@ console.log(columns.fragments.map((column) => [column.x, column.start, column.en
 // [[0, 0, 60], [220, 60, 100]]
 ```
 
-Both plans keep three lines in the first fragment and two in the second. The overall height for a balanced set of columns is the shortest usable height, subject to line and grouping constraints.
+Four lines would fit on the first page, leaving just one on the next. To keep two together, both plans break after line three at offset `60`. The balanced columns are each `200` units wide with a `20`-unit gap. Their height is the shortest that satisfies the line and grouping rules.
 
 ## Coordinate model
 
@@ -76,7 +78,7 @@ Pass resolved CSS values as kebab-case entries in `style`. The planner follows t
 | `page-break-*`, `-webkit-column-break-*` | Supply fallback preferences for the modern break properties                                  |
 | `atomic: true`                           | Protect a line, image or replaced element as one unit                                         |
 
-Forced boundaries take priority. When space is tight, the planner relaxes line minima, then oversized keeps, retaining smaller nested groups when they fit. A monolithic object taller than a column can overflow that column. Fixed paper ranges can slice oversized content across sheets.
+Forced breaks take priority. When space is tight, the planner first relaxes the minimum line counts, then splits oversized groups. Smaller groups inside them stay together when they fit. A single tall object can extend past a column, while fixed-size pages can split it across sheets.
 
 The planner indexes open intervals so touching protected boxes keep a legal cut between them. Page planning sorts constraints once and looks up each boundary by binary search. Column balancing reuses the index across trial heights. Hosts handle layout, drawing, margins and full-width spanning items. For a spanning item, plan the sets before and after it separately.
 

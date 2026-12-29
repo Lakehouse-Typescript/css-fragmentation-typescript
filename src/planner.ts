@@ -50,6 +50,25 @@ function crossing(sorted: readonly Range[], edge: number) {
   return result && result.end > edge + epsilon ? result : undefined
 }
 
+interface Tail {
+  latestStart: number
+  lines: readonly Range[]
+  orphans: number
+}
+
+// Leave as many lines as possible for the last fragment while keeping the
+// requested number above this break. The continuation may start in a gap.
+function continuationBreak({ lines, orphans }: Tail, at: number) {
+  let low = 0,
+    high = lines.length
+  while (low < high) {
+    const m = (low + high) >>> 1
+    if (lines[m].start < at - epsilon) low = m + 1
+    else high = m
+  }
+  return lines[low + orphans]?.start
+}
+
 interface Anchors {
   first: number
   last: number
@@ -70,7 +89,8 @@ export class Planner {
   readonly #lines: Range[] = []
   readonly #keep: Range[] = []
   readonly #windows: Range[] = []
-  readonly #latestStart = new Map<number, number>()
+  readonly #tails = new Map<number, Tail>()
+  readonly #minimum: number
   readonly #strict: Range[]
   readonly #atomic: Range[]
   readonly #avoid: Range[]
@@ -134,7 +154,11 @@ export class Planner {
             this.#windows.push({ start: edge, end: lines.at(-1)!.end })
             // On continuation fragments prefer enough lines above a break
             // when meeting both line counts would be impossible.
-            this.#latestStart.set(edge, lines[Math.max(0, firstTail - minFirst)].start)
+            this.#tails.set(edge, {
+              latestStart: lines[Math.max(0, firstTail - minFirst)].start,
+              lines,
+              orphans: minFirst,
+            })
           }
         }
         if (box.children?.length) {
@@ -167,6 +191,14 @@ export class Planner {
     this.#atomic = merge(this.#lines.sort(sort))
     this.#avoid = this.#keep.length ? merge([...this.#atomic, ...this.#keep].sort(sort)) : this.#atomic
     this.#strict = this.#windows.length ? merge([...this.#avoid, ...this.#windows].sort(sort)) : this.#avoid
+    // A forced break can cut through a protected group. Otherwise a balanced
+    // column needs room for every whole group within the measured flow.
+    let minimum = 0
+    if (context === "column" && !this.#forced.length) {
+      for (const { start, end } of this.#strict)
+        minimum = Math.max(minimum, Math.min(end, this.extent) - Math.max(0, start))
+    }
+    this.#minimum = minimum
   }
 
   // A strict fit is monotone, so balanced columns can seek the shortest usable
@@ -174,7 +206,7 @@ export class Planner {
   balance(count: number, maximum?: number) {
     if (!this.extent) return 0
     count = Math.max(count, 1 + this.#forced.filter((stop) => stop.at > epsilon).length)
-    let low = this.extent / count,
+    let low = Math.max(this.extent / count, this.#minimum),
       high = Math.min(this.extent, maximum ?? this.extent)
     if (low >= high) return high
     const fits = (height: number) => this.#walk(height, count, true) !== null
@@ -227,8 +259,13 @@ export class Planner {
       const blocked = crossing(this.#strict, cut)
       if (blocked) {
         end = blocked.start
-        const tooFew = at > (this.#latestStart.get(end) ?? Infinity) + epsilon
-        if (end <= at + epsilon || tooFew) {
+        const tail = this.#tails.get(end)
+        const tooFew = tail && at > tail.latestStart + epsilon
+        // Once the paragraph has continued, reserving a tail taller than
+        // a whole fragment can create an extra page without meeting widows.
+        const oversizedTail =
+          tail && at > tail.lines[0].start + epsilon && tail.lines.at(-1)!.end - end > height + epsilon
+        if (end <= at + epsilon || tooFew || oversizedTail) {
           if (strict && !tooFew) return null
           // First relax line counts. Retain nested keeps that fit even if an
           // outer avoid group spans several pages, then fall back to whole lines.
@@ -241,6 +278,11 @@ export class Planner {
             keep = crossing(smaller, cut)
           }
           end = keep?.start ?? cut
+          if (tooFew && !oversizedTail && at < blocked.start - epsilon) {
+            const preferred = continuationBreak(tail, at)
+            if (preferred !== undefined && preferred < end && !crossing(this.#avoid, preferred))
+              end = preferred
+          }
           if (end <= at + epsilon) end = crossing(this.#atomic, cut)?.start ?? cut
           if (end <= at + epsilon) end = cut
         }

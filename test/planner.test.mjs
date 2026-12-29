@@ -73,6 +73,20 @@ test("paragraph line counts are inherited, measured from both edges and relaxed 
   assert.deepEqual(cuts(pages([group])), [40, 100, 160])
   assert.deepEqual(cuts(pages([paragraph(0, 4, { orphans: 5, widows: 5 })], 25)), [20, 40, 60, 80])
 })
+test("continuations leave room for the final lines across three or more fragments", () => {
+  for (const [n, orphans, widows, height, expected] of [
+    [9, 2, 4, 80, [80, 120, 180]],
+    [13, 2, 3, 60, [60, 120, 180, 220, 260]],
+    [10, 2, 5, 80, [80, 160, 200]],
+    [6, 1, 3, 40, [40, 80, 120]],
+    [5, 2, 4, 80, [40, 100]],
+  ]) {
+    const blocks = [paragraph(0, n, { orphans, widows })]
+    const plan = planColumns(blocks, { width: 420, count: 2, fill: "auto", height })
+    assert.deepEqual(cuts(plan.fragments), expected)
+    assert.deepEqual(cuts(pages(blocks, height)), expected)
+  }
+})
 test("groups larger than a page relax to smaller nested keeps and then line boundaries", () => {
   const body = {
     ...span(0, 180, { "break-inside": "avoid-page" }),
