@@ -2,7 +2,7 @@
 
 Keep headings with their paragraphs and balance a page across columns. Give the planner measured boxes, line positions and CSS break preferences. It returns the ranges to draw on each page or in each column. The library runs in Node.js and browsers with zero runtime dependencies.
 
-Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/css-fragmentation-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
+Node.js 20+ · [Quick start](#quick-start) · [Next step](#test-a-page-break) · [Features](https://github.com/Lakehouse-Typescript/css-fragmentation-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 <a id="try-the-journal"></a>
 
@@ -81,6 +81,10 @@ Pass resolved CSS values as kebab-case entries in `style`. The planner follows t
 Forced breaks take priority. When space is tight, the planner first relaxes the minimum line counts, then splits oversized groups. Smaller groups inside them stay together when they fit. A single tall object can extend past a column, while fixed-size pages can split it across sheets.
 
 The planner indexes open intervals so touching protected boxes keep a legal cut between them. Page planning sorts constraints once and looks up each boundary by binary search. Column balancing reuses the index across trial heights. Hosts handle layout, drawing, margins and full-width spanning items. For a spanning item, plan the sets before and after it separately.
+
+## Test a page break
+
+Change the line width in the journal and compare the last entry on each page. [Text Layout](https://github.com/Lakehouse-Typescript/text-layout-typescript) can supply measured line breaks when the text uses several fonts or scripts.
 
 ## Verification
 
