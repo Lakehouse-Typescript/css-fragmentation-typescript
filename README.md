@@ -2,7 +2,7 @@
 
 Keep headings with their paragraphs and balance a page across columns. Give the planner measured boxes, line positions and CSS break preferences. It returns the ranges to draw on each page or in each column. The library runs in Node.js and browsers with zero runtime dependencies.
 
-Node.js 20+ · [Quick start](#quick-start) · [Next step](#test-a-page-break) · [Features](https://github.com/Lakehouse-Typescript/css-fragmentation-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
+Node.js 20+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [Next step](#test-a-page-break) · [Features](https://github.com/Lakehouse-Typescript/css-fragmentation-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 <a id="try-the-journal"></a>
 
@@ -17,11 +17,22 @@ npm run demo
 
 Open `build/journal.html`. The 12:10 entry, **Lunch by the spring**, starts a new page because its heading sets `break-before: page`. The journal uses 24-unit rows, keeps each heading with its notes and balances the two columns on each page.
 
-Run `npm pack` at the repository root, then install the archive in your project.
+## Install from source
+
+From the repository root, install the local build in a temporary app and calculate the column width for a two-column page.
 
 ```sh
-npm install /path/to/css-fragmentation-typescript-0.1.0.tgz
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+(cd "$app" && node --input-type=module -e '
+  import { columnGeometry } from "css-fragmentation-typescript"
+  console.log(columnGeometry({ width: 420, count: 2, gap: 20 }).width)
+')
 ```
+
+The result is `200`. The two columns share the 400 units left after the gap.
 
 ## Paginate measured lines
 

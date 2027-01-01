@@ -27,8 +27,10 @@ export interface ColumnOptions extends FlowOptions {
   readonly height?: number
   readonly fill?: "auto" | "balance" | "balance-all"
 }
+export type BreakReason = "end" | "forced" | "fit" | "avoid" | "overflow" | "blank"
+
 export interface Fragment extends Range {
-  readonly reason: "end" | "forced" | "fit" | "avoid" | "overflow" | "blank"
+  readonly reason: BreakReason
   readonly blank?: boolean
 }
 export interface Column extends Fragment {
