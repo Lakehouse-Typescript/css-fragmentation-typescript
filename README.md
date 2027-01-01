@@ -2,7 +2,7 @@
 
 Keep headings with their paragraphs and balance a page across columns. Give the planner measured boxes, line positions and CSS break preferences. It returns the ranges to draw on each page or in each column. The library runs in Node.js and browsers with zero runtime dependencies.
 
-Node.js 20+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [Next step](#test-a-page-break) · [Features](https://github.com/Lakehouse-Typescript/css-fragmentation-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
+Node.js 20+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [Test a page break](#test-a-page-break) · [Features](https://github.com/Lakehouse-Typescript/css-fragmentation-typescript/blob/main/FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 <a id="try-the-journal"></a>
 

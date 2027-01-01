@@ -1,3 +1,5 @@
+// Run `npm run demo` from the repository root.
+
 import { mkdirSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { planColumns, planPages } from "css-fragmentation-typescript"

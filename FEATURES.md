@@ -1,5 +1,7 @@
 # CSS Fragmentation TypeScript features
 
+[Project overview](README.md) · [Quick start](README.md#quick-start)
+
 [Build the travel journal](README.md#quick-start) with `npm run demo` and open `build/journal.html`. The [example](examples/journal.mjs) keeps each heading with its notes, starts a fresh page at noon and balances entries across two columns.
 
 ## Plan the reading order
