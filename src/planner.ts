@@ -1,15 +1,8 @@
+import { integer, positive } from "./limits.js"
 import type { BreakStyle, FlowBox, FlowOptions, Fragment, Range } from "./types.js"
 
 export type Context = "page" | "column"
 const epsilon = 1e-7
-export function positive(n: number, name: string) {
-  if (!Number.isFinite(n) || n <= 0) throw new RangeError("Expected a positive " + name)
-  return n
-}
-export function integer(n: number, name: string) {
-  if (!Number.isSafeInteger(n) || n < 1) throw new RangeError("Expected a positive integer " + name)
-  return n
-}
 function valid({ start, end }: Range) {
   if (!Number.isFinite(start) || !Number.isFinite(end) || start > end)
     throw new RangeError("Expected finite, ordered offsets")

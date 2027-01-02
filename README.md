@@ -1,4 +1,4 @@
-# CSS Fragmentation TypeScript
+# CSS Fragmentation TypeScript - Balance columns and control page breaks
 
 Keep headings with their paragraphs and balance a page across columns. Give the planner measured boxes, line positions and CSS break preferences. It returns the ranges to draw on each page or in each column. The library runs in Node.js and browsers with zero runtime dependencies.
 
